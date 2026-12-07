@@ -410,6 +410,8 @@
   }
 
   input[type=text],
+  input[type=email],
+  input[type=password],
   input[type=number]{
     width:100%;
     background:var(--surface-2);
@@ -423,6 +425,8 @@
     transition:border-color .15s ease;
   }
   input[type=text]:focus,
+  input[type=email]:focus,
+  input[type=password]:focus,
   input[type=number]:focus{
     border-color:var(--gold);
   }
@@ -947,6 +951,244 @@
   @media (min-width:480px){
     .expense-row-main{grid-template-columns:1fr 120px 40px;}
   }
+
+  /* ---------- New sheet button, search, tags, select ---------- */
+  .btn-new-sheet{
+    width:100%;
+    background:var(--surface);
+    border:1.5px solid var(--gold);
+    color:var(--gold-soft);
+    padding:14px;
+    border-radius:var(--radius-btn);
+    font-size:15px;
+    font-weight:700;
+    margin:0 0 16px;
+  }
+  .saved-search{margin-bottom:10px;}
+  .tag-chips{
+    display:none;
+    flex-wrap:wrap;
+    gap:6px;
+    margin-bottom:12px;
+  }
+  .tag-chip{
+    background:var(--surface-2);
+    border:1px solid var(--border);
+    color:var(--muted);
+    padding:6px 12px;
+    border-radius:999px;
+    font-size:12.5px;
+    font-weight:600;
+  }
+  .tag-chip.active{
+    background:var(--gold);
+    border-color:var(--gold);
+    color:#1a1408;
+  }
+  .saved-tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:4px;
+    margin-top:4px;
+  }
+  .saved-tags span{
+    font-size:10.5px;
+    color:var(--gold-soft);
+    border:1px solid var(--border);
+    border-radius:999px;
+    padding:1px 7px;
+  }
+  .select-bar{
+    display:none;
+    background:var(--surface-3);
+    border:1px solid var(--gold);
+    border-radius:var(--radius-field);
+    padding:10px 12px;
+    margin-bottom:12px;
+  }
+  .select-bar .sel-count{
+    font-size:13px;
+    font-weight:700;
+    color:var(--gold-soft);
+    margin-bottom:8px;
+  }
+  .select-actions{
+    display:flex;
+    gap:6px;
+    flex-wrap:wrap;
+  }
+  .select-actions button{
+    flex:1;
+    min-width:90px;
+    background:var(--surface-2);
+    border:1px solid var(--border);
+    color:var(--ivory);
+    padding:9px 8px;
+    border-radius:var(--radius-btn);
+    font-size:12.5px;
+    font-weight:600;
+  }
+  .select-actions button.go{
+    background:var(--gold);
+    border-color:var(--gold);
+    color:#1a1408;
+  }
+  .sel-mark{
+    display:none;
+    width:22px;height:22px;
+    border-radius:50%;
+    border:2px solid var(--gold);
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+    font-size:13px;
+    font-weight:800;
+    color:#1a1408;
+  }
+  .select-mode .sel-mark{display:flex;}
+  .selected .sel-mark{background:var(--gold);}
+  .selected .sel-mark::after{content:"✓";}
+  .saved-item.selected{background:var(--surface-2);border-radius:10px;}
+  .gallery-tile .sel-mark{
+    position:absolute;top:6px;left:6px;
+    background:rgba(0,0,0,.45);
+  }
+  .gallery-tile.selected{outline:3px solid var(--gold);}
+  .gallery-tile.selected .sel-mark{background:var(--gold);}
+  .select-mode .saved-actions,
+  .select-mode .gallery-del,
+  .select-mode .gallery-copy{display:none;}
+  .saved-actions button.copy{color:var(--ivory);}
+  .gallery-copy{
+    position:absolute;top:6px;left:6px;
+    width:26px;height:26px;border-radius:50%;
+    background:rgba(0,0,0,.55);
+    color:#fff;border:none;font-size:13px;
+    display:flex;align-items:center;justify-content:center;
+  }
+
+  /* ---------- Modal + toast ---------- */
+  .modal-backdrop{
+    position:fixed;inset:0;
+    background:rgba(0,0,0,.7);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    z-index:50;
+  }
+  .modal-box{
+    width:100%;
+    max-width:420px;
+    background:var(--surface);
+    border:1px solid var(--gold);
+    border-radius:var(--radius-card);
+    padding:22px 20px;
+  }
+  .modal-box h3{
+    font-family:var(--font-heading);
+    font-style:var(--heading-style);
+    font-size:19px;
+    margin:0 0 4px;
+    color:var(--ivory);
+  }
+  .modal-box .modal-hint{color:var(--muted);font-size:13px;margin:0 0 14px;}
+  .chk{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:10px 0;
+    border-bottom:1px solid var(--border);
+    font-size:14.5px;
+    color:var(--ivory);
+    margin:0;
+  }
+  .chk input{width:20px;height:20px;flex-shrink:0;accent-color:var(--gold);}
+  .chk .urdu{font-size:14px;color:var(--gold);}
+  .modal-actions{display:flex;gap:10px;margin-top:16px;}
+  .modal-actions .btn-secondary,
+  .modal-actions .btn-primary{margin-bottom:0;}
+  .toast{
+    position:fixed;
+    left:50%;
+    bottom:28px;
+    transform:translateX(-50%) translateY(20px);
+    background:var(--surface-3);
+    border:1px solid var(--gold);
+    color:var(--ivory);
+    padding:12px 16px;
+    border-radius:12px;
+    font-size:13.5px;
+    max-width:88%;
+    text-align:center;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .25s ease, transform .25s ease;
+    z-index:60;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+  /* ---------- Catalogue pages (rendered off-screen, captured into PDF) ---------- */
+  .catalogue-stage{position:fixed;left:-10000px;top:0;width:794px;}
+  .cat-page{
+    width:794px;height:1123px;
+    padding:44px 40px 34px;
+    background:
+      radial-gradient(120% 70% at 100% 0%, rgba(201,162,75,.22), transparent 55%),
+      linear-gradient(165deg, #241d13 0%, #2c2313 45%, #1a1610 100%);
+    color:#f3ecdd;
+    font-family:'Inter',sans-serif;
+    display:flex;
+    flex-direction:column;
+  }
+  .cat-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    padding-bottom:14px;
+    margin-bottom:22px;
+    border-bottom:1.5px solid #c9a24b;
+  }
+  .cat-head .t{font-family:'Playfair Display',serif;font-size:30px;font-weight:700;color:#e4c97a;}
+  .cat-head .d{font-size:13px;color:#a89a82;}
+  .cat-grid{
+    flex:1;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    grid-template-rows:repeat(3, 1fr);
+    gap:18px;
+  }
+  .cat-card{
+    background:rgba(255,255,255,.04);
+    border:1px solid #3a3025;
+    border-radius:16px;
+    padding:12px;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+  }
+  .cat-photo{
+    width:100%;
+    height:200px;
+    border-radius:10px;
+    overflow:hidden;
+    background:#262019;
+    display:flex;align-items:center;justify-content:center;
+    color:#a89a82;font-size:34px;
+    flex-shrink:0;
+  }
+  .cat-photo img{width:100%;height:100%;object-fit:cover;}
+  .cat-name{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;margin:10px 0 2px;color:#f3ecdd;}
+  .cat-desc{font-size:11.5px;color:#a89a82;line-height:1.4;margin-bottom:6px;}
+  .cat-rates{margin-top:auto;}
+  .cat-rate{
+    display:flex;justify-content:space-between;align-items:baseline;
+    font-size:12.5px;padding:3px 0;border-top:1px solid #3a3025;
+  }
+  .cat-rate .l{color:#a89a82;}
+  .cat-rate .l .urdu{font-size:12px;color:#c9a24b;margin-left:4px;}
+  .cat-rate .v{font-weight:700;color:#e4c97a;font-size:14px;}
+  .cat-foot{text-align:center;font-size:11px;color:#a89a82;margin-top:14px;}
 </style>
 </head>
 <body>
@@ -966,6 +1208,8 @@
     <button type="button" class="theme-dot" data-theme="emerald" style="background:linear-gradient(135deg,#9adcb5,#2f6b45);" aria-label="Emerald theme"></button>
     <button type="button" class="theme-dot" data-theme="silver" style="background:linear-gradient(135deg,#d6e0ea,#5a6472);" aria-label="Silver Platinum theme"></button>
   </div>
+
+  <button class="btn-new-sheet" id="newSheetBtn" type="button">+ Add New Sheet</button>
 
   <p class="save-status"><span class="dot"></span><span id="saveStatusText">Changes save automatically on this device</span></p>
 
@@ -996,9 +1240,20 @@
   <section class="card">
     <h2>Saved Cost Sheets</h2>
     <p class="card-hint">Sheets you've saved on this device. Tap open to load one back into the form.</p>
+    <input type="text" id="savedSearch" class="saved-search" placeholder="Search by name, note or tag…">
+    <div class="tag-chips" id="tagChips"></div>
     <div class="view-toggle">
       <button type="button" class="view-btn active" id="viewListBtn">List</button>
       <button type="button" class="view-btn" id="viewGalleryBtn">Gallery</button>
+      <button type="button" class="view-btn" id="selectModeBtn">Select</button>
+    </div>
+    <div class="select-bar" id="selectBar">
+      <div class="sel-count" id="selectCount">0 selected</div>
+      <div class="select-actions">
+        <button type="button" id="selAllBtn">Select All</button>
+        <button type="button" id="selRatesBtn">Update Rates</button>
+        <button type="button" class="go" id="selCatalogueBtn">Catalogue PDF</button>
+      </div>
     </div>
     <div id="savedList"></div>
     <p class="empty-note" id="savedEmptyNote">No saved cost sheets yet — build one below, then tap "Save to My Cost Sheets".</p>
@@ -1011,13 +1266,15 @@
   </section>
 
   <!-- Article Info -->
-  <section class="card">
+  <section class="card" id="articleCard">
     <h2>Article Details</h2>
     <p class="card-hint">Name or code the buyer will recognize on the invoice.</p>
     <label for="articleName">Product / Article Name or Code</label>
     <input type="text" id="articleName" placeholder="e.g. Bridal Necklace Set – BN204">
     <label for="articleDesc" style="margin-top:14px;">Description / Notes</label>
     <textarea id="articleDesc" placeholder="e.g. 22K gold plated, kundan work, matching earrings included" rows="3"></textarea>
+    <label for="articleTags" style="margin-top:14px;">Tags (comma se alag karein)</label>
+    <input type="text" id="articleTags" placeholder="e.g. Bridal, Kundan, Silver">
     <div class="photo-row">
       <div class="photo-frame" id="photoFrame"><span class="plus">+</span></div>
       <button class="btn-photo" id="photoTrigger" type="button">
@@ -1141,6 +1398,24 @@
 
 </main>
 
+<div class="toast" id="toast"></div>
+
+<div class="modal-backdrop" id="catalogueModal">
+  <div class="modal-box">
+    <h3>Catalogue PDF</h3>
+    <p class="modal-hint" id="catalogueHint">0 articles</p>
+    <label class="chk"><input type="checkbox" id="catWholesale"> <span>Wholesale Rate <span class="urdu">تھوک ریٹ</span></span></label>
+    <label class="chk"><input type="checkbox" id="catStandard"> <span>Standard Rate <span class="urdu">مناسب ریٹ</span></span></label>
+    <label class="chk"><input type="checkbox" id="catRetail" checked> <span>Retail Rate <span class="urdu">ریٹیل ریٹ</span></span></label>
+    <label class="chk"><input type="checkbox" id="catDesc" checked> <span>Description bhi dikhayen</span></label>
+    <div class="modal-actions">
+      <button class="btn-secondary" id="catCancel" type="button">Cancel</button>
+      <button class="btn-primary" id="catGo" type="button">Create &amp; Share</button>
+    </div>
+  </div>
+</div>
+<div class="catalogue-stage" id="catalogueStage"></div>
+
 <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"></script>
@@ -1176,6 +1451,20 @@
   const totalCostEl    = document.getElementById('totalCost');
   const articleNameEl  = document.getElementById('articleName');
   const articleDescEl  = document.getElementById('articleDesc');
+  const articleTagsEl  = document.getElementById('articleTags');
+  const articleCard    = document.getElementById('articleCard');
+  const newSheetBtn    = document.getElementById('newSheetBtn');
+  const savedSearchEl  = document.getElementById('savedSearch');
+  const tagChipsEl     = document.getElementById('tagChips');
+  const selectModeBtn  = document.getElementById('selectModeBtn');
+  const selectBar      = document.getElementById('selectBar');
+  const selectCountEl  = document.getElementById('selectCount');
+  const selAllBtn      = document.getElementById('selAllBtn');
+  const selRatesBtn    = document.getElementById('selRatesBtn');
+  const selCatalogueBtn= document.getElementById('selCatalogueBtn');
+  const catalogueModal = document.getElementById('catalogueModal');
+  const catalogueStage = document.getElementById('catalogueStage');
+  const toastEl        = document.getElementById('toast');
   const photoInput     = document.getElementById('photoInput');
   const photoTrigger   = document.getElementById('photoTrigger');
   const photoFrame     = document.getElementById('photoFrame');
@@ -1249,9 +1538,24 @@
     messagingSenderId: "553337798458",
     appId: "1:553337798458:web:7968682d3dae01b44e5a03"
   };
-  firebase.initializeApp(firebaseConfig);
-  const auth = firebase.auth();
-  const db = firebase.firestore();
+  // If Firebase can't load (offline, blocked, or opened in a restricted preview), the rest of
+  // the app keeps working and only Cloud Backup is switched off.
+  let auth = null;
+  let db = null;
+  try{
+    if (typeof firebase !== 'undefined'){
+      firebase.initializeApp(firebaseConfig);
+      auth = firebase.auth();
+      db = firebase.firestore();
+    }
+  }catch(err){
+    console.error('Firebase init failed', err);
+    auth = null; db = null;
+  }
+  const cloudAvailable = !!(auth && db);
+  function cloudUnavailableMsg(){
+    alert('Cloud Backup abhi available nahi (internet nahi hai ya yeh page restricted preview mein khula hai). Live app link se dobara try karein.');
+  }
   let currentUser = null;
   let cloudDraftTimer = null;
 
@@ -1272,6 +1576,7 @@
   signUpBtn.addEventListener('click', async () => {
     const email = authEmail.value.trim();
     const pass = authPassword.value;
+    if (!cloudAvailable){ cloudUnavailableMsg(); return; }
     if (!email || pass.length < 6){ alert('Enter a valid email and a password with at least 6 characters.'); return; }
     signUpBtn.disabled = true;
     try{
@@ -1286,6 +1591,7 @@
   logInBtn.addEventListener('click', async () => {
     const email = authEmail.value.trim();
     const pass = authPassword.value;
+    if (!cloudAvailable){ cloudUnavailableMsg(); return; }
     if (!email || !pass){ alert('Enter your email and password.'); return; }
     logInBtn.disabled = true;
     try{
@@ -1298,11 +1604,15 @@
   });
 
   logOutBtn.addEventListener('click', async () => {
-    await auth.signOut();
+    if (cloudAvailable) await auth.signOut();
     syncStatus.textContent = '—';
   });
 
-  auth.onAuthStateChanged(async (user) => {
+  if (!cloudAvailable){
+    document.getElementById('accountHint').textContent = 'Cloud Backup is waqt available nahi — baqi app normal chal rahi hai. Live app link se kholein to login chalega.';
+  }
+
+  if (cloudAvailable) auth.onAuthStateChanged(async (user) => {
     currentUser = user;
     if (user){
       authForm.style.display = 'none';
@@ -1332,6 +1642,7 @@
             const d = draftSnap.data();
             articleNameEl.value = d.articleName || '';
             articleDescEl.value = d.articleDesc || '';
+            articleTagsEl.value = d.articleTags || '';
             expenses = Array.isArray(d.expenses) ? d.expenses : [];
             expenseSeq = d.expenseSeq || expenses.length;
             photoDataUrl = d.photoDataUrl || null;
@@ -1442,6 +1753,7 @@
         const data = {
           articleName: articleNameEl.value,
           articleDesc: articleDescEl.value,
+          articleTags: articleTagsEl.value,
           expenses: expenses,
           expenseSeq: expenseSeq,
           photoDataUrl: photoDataUrl,
@@ -1466,6 +1778,7 @@
 
     articleNameEl.value = data.articleName || '';
     articleDescEl.value = data.articleDesc || '';
+    articleTagsEl.value = data.articleTags || '';
     expenses = Array.isArray(data.expenses) ? data.expenses : [];
     expenseSeq = data.expenseSeq || expenses.length;
     photoDataUrl = data.photoDataUrl || null;
@@ -1655,66 +1968,176 @@
     }
   }
 
-  function renderSavedList(){
-    savedEmptyNote.style.display = savedSheets.length ? 'none' : 'block';
+  // ---------- Saved sheets: search / tags / select / copy ----------
+  const SAVED_EMPTY_TEXT = savedEmptyNote.textContent;
+  let savedSearchText = '';
+  let activeTag = '';
+  let selectMode = false;
+  const selectedIds = new Set();
 
-    if (savedView === 'gallery'){
-      savedListEl.className = 'gallery-grid';
-      savedListEl.innerHTML = '';
-      savedSheets.forEach(sheet => {
-        const tile = document.createElement('div');
-        tile.className = 'gallery-tile';
-        tile.dataset.id = sheet.id;
-        tile.innerHTML = `
-          ${sheet.photoDataUrl ? `<img src="${sheet.photoDataUrl}" alt="">` : `<div class="no-photo">◇</div>`}
-          <div class="gallery-overlay">
-            <div class="g-name">${(sheet.articleName || 'Untitled Article').replace(/</g,'&lt;')}</div>
-            <div class="g-total">Rs. ${fmt(sheet.total || 0)}</div>
-          </div>
-          <button type="button" class="gallery-del" aria-label="Delete" data-id="${sheet.id}">&times;</button>
-        `;
-        savedListEl.appendChild(tile);
-      });
-      return;
-    }
+  function parseTags(str){
+    const seen = new Set();
+    const out = [];
+    (str || '').split(/[,،]/).forEach(t => {
+      const tag = t.trim();
+      if (!tag) return;
+      const key = tag.toLowerCase();
+      if (seen.has(key)) return;
+      seen.add(key);
+      out.push(tag);
+    });
+    return out;
+  }
 
-    savedListEl.className = '';
-    savedListEl.innerHTML = '';
-    savedSheets.forEach(sheet => {
-      const row = document.createElement('div');
-      row.className = 'saved-item';
-      const dateLabel = new Date(sheet.savedAt).toLocaleDateString('en-GB', {day:'2-digit', month:'short', year:'numeric'});
-      row.innerHTML = `
-        <div class="saved-thumb">${sheet.photoDataUrl ? `<img src="${sheet.photoDataUrl}" alt="">` : '◇'}</div>
-        <div class="saved-info">
-          <div class="n">${(sheet.articleName || 'Untitled Article').replace(/</g,'&lt;')}</div>
-          <div class="m">${dateLabel} · Rs. ${fmt(sheet.total || 0)}</div>
-        </div>
-        <div class="saved-actions">
-          <button type="button" class="open" aria-label="Open" data-id="${sheet.id}">↗</button>
-          <button type="button" class="del" aria-label="Delete" data-id="${sheet.id}">&times;</button>
-        </div>
-      `;
-      savedListEl.appendChild(row);
+  function showToast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => toastEl.classList.remove('show'), 3200);
+  }
+
+  function getVisibleSheets(){
+    const q = savedSearchText.trim().toLowerCase();
+    return savedSheets.filter(s => {
+      const tags = s.tags || [];
+      if (activeTag && !tags.some(t => t.toLowerCase() === activeTag.toLowerCase())) return false;
+      if (!q) return true;
+      const hay = [(s.articleName || ''), (s.articleDesc || ''), tags.join(' ')].join(' ').toLowerCase();
+      return hay.includes(q);
     });
   }
 
+  function renderTagChips(){
+    const map = new Map();
+    savedSheets.forEach(s => (s.tags || []).forEach(t => {
+      const k = t.toLowerCase();
+      if (!map.has(k)) map.set(k, t);
+    }));
+    if (activeTag && !map.has(activeTag.toLowerCase())) activeTag = '';
+    if (map.size === 0){
+      tagChipsEl.style.display = 'none';
+      tagChipsEl.innerHTML = '';
+      return;
+    }
+    tagChipsEl.style.display = 'flex';
+    let html = `<button type="button" class="tag-chip${activeTag ? '' : ' active'}" data-tag="">All</button>`;
+    map.forEach(t => {
+      const on = activeTag && t.toLowerCase() === activeTag.toLowerCase();
+      html += `<button type="button" class="tag-chip${on ? ' active' : ''}" data-tag="${escapeHtml(t)}">${escapeHtml(t)}</button>`;
+    });
+    tagChipsEl.innerHTML = html;
+  }
+
+  function updateSelectBar(){
+    selectBar.style.display = selectMode ? 'block' : 'none';
+    selectCountEl.textContent = selectedIds.size + ' selected';
+    selectModeBtn.classList.toggle('active', selectMode);
+    selectModeBtn.textContent = selectMode ? 'Done' : 'Select';
+  }
+
+  function renderSavedList(){
+    renderTagChips();
+    const visible = getVisibleSheets();
+
+    if (!savedSheets.length){
+      savedEmptyNote.textContent = SAVED_EMPTY_TEXT;
+      savedEmptyNote.style.display = 'block';
+    } else if (!visible.length){
+      savedEmptyNote.textContent = 'Koi sheet match nahi hui.';
+      savedEmptyNote.style.display = 'block';
+    } else {
+      savedEmptyNote.style.display = 'none';
+    }
+
+    savedListEl.className = (savedView === 'gallery' ? 'gallery-grid' : '') + (selectMode ? ' select-mode' : '');
+    savedListEl.innerHTML = '';
+
+    visible.forEach(sheet => {
+      const selCls = selectedIds.has(sheet.id) ? ' selected' : '';
+      const name = escapeHtml(sheet.articleName || 'Untitled Article');
+      if (savedView === 'gallery'){
+        const tile = document.createElement('div');
+        tile.className = 'gallery-tile' + selCls;
+        tile.dataset.sid = sheet.id;
+        tile.innerHTML = `
+          ${sheet.photoDataUrl ? `<img src="${sheet.photoDataUrl}" alt="">` : `<div class="no-photo">◇</div>`}
+          <span class="sel-mark"></span>
+          <div class="gallery-overlay">
+            <div class="g-name">${name}</div>
+            <div class="g-total">Rs. ${fmt(sheet.total || 0)}</div>
+          </div>
+          <button type="button" class="gallery-copy" aria-label="Copy as new" data-id="${sheet.id}">⧉</button>
+          <button type="button" class="gallery-del" aria-label="Delete" data-id="${sheet.id}">&times;</button>
+        `;
+        savedListEl.appendChild(tile);
+      } else {
+        const row = document.createElement('div');
+        row.className = 'saved-item' + selCls;
+        row.dataset.sid = sheet.id;
+        const dateLabel = new Date(sheet.savedAt).toLocaleDateString('en-GB', {day:'2-digit', month:'short', year:'numeric'});
+        const tagsHtml = (sheet.tags && sheet.tags.length)
+          ? `<div class="saved-tags">${sheet.tags.map(t => `<span>${escapeHtml(t)}</span>`).join('')}</div>` : '';
+        row.innerHTML = `
+          <span class="sel-mark"></span>
+          <div class="saved-thumb">${sheet.photoDataUrl ? `<img src="${sheet.photoDataUrl}" alt="">` : '◇'}</div>
+          <div class="saved-info">
+            <div class="n">${name}</div>
+            <div class="m">${dateLabel} · Rs. ${fmt(sheet.total || 0)}</div>
+            ${tagsHtml}
+          </div>
+          <div class="saved-actions">
+            <button type="button" class="open" aria-label="Open" data-id="${sheet.id}">↗</button>
+            <button type="button" class="copy" aria-label="Copy as new" data-id="${sheet.id}">⧉</button>
+            <button type="button" class="del" aria-label="Delete" data-id="${sheet.id}">&times;</button>
+          </div>
+        `;
+        savedListEl.appendChild(row);
+      }
+    });
+    updateSelectBar();
+  }
+
   savedListEl.addEventListener('click', function(e){
+    if (selectMode){
+      const item = e.target.closest('[data-sid]');
+      if (!item) return;
+      const id = Number(item.dataset.sid);
+      if (selectedIds.has(id)) selectedIds.delete(id); else selectedIds.add(id);
+      item.classList.toggle('selected', selectedIds.has(id));
+      updateSelectBar();
+      return;
+    }
     const openBtn = e.target.closest('.open');
     const delBtn = e.target.closest('.del');
+    const copyBtn = e.target.closest('.copy, .gallery-copy');
     const galleryDel = e.target.closest('.gallery-del');
     const galleryTile = e.target.closest('.gallery-tile');
 
-    if (galleryDel){
-      deleteSavedSheet(Number(galleryDel.dataset.id));
-      return;
-    }
-    if (galleryTile){
-      openSavedSheet(Number(galleryTile.dataset.id));
-      return;
-    }
+    if (copyBtn){ duplicateSavedSheet(Number(copyBtn.dataset.id)); return; }
+    if (galleryDel){ deleteSavedSheet(Number(galleryDel.dataset.id)); return; }
+    if (galleryTile){ openSavedSheet(Number(galleryTile.dataset.sid)); return; }
     if (openBtn) openSavedSheet(Number(openBtn.dataset.id));
     if (delBtn) deleteSavedSheet(Number(delBtn.dataset.id));
+  });
+
+  savedSearchEl.addEventListener('input', () => { savedSearchText = savedSearchEl.value; renderSavedList(); });
+  tagChipsEl.addEventListener('click', function(e){
+    const chip = e.target.closest('.tag-chip');
+    if (!chip) return;
+    activeTag = chip.dataset.tag || '';
+    renderSavedList();
+  });
+
+  selectModeBtn.addEventListener('click', () => {
+    selectMode = !selectMode;
+    if (!selectMode) selectedIds.clear();
+    renderSavedList();
+  });
+  selAllBtn.addEventListener('click', () => {
+    const visible = getVisibleSheets();
+    const allOn = visible.length > 0 && visible.every(s => selectedIds.has(s.id));
+    visible.forEach(s => { if (allOn) selectedIds.delete(s.id); else selectedIds.add(s.id); });
+    renderSavedList();
   });
 
   function saveCurrentSheet(){
@@ -1723,6 +2146,7 @@
       id: Date.now(),
       articleName: articleNameEl.value.trim(),
       articleDesc: articleDescEl.value,
+      tags: parseTags(articleTagsEl.value),
       expenses: JSON.parse(JSON.stringify(expenses)),
       margins: tierEls.map(t => t.input.value),
       photoDataUrl: photoDataUrl,
@@ -1761,6 +2185,7 @@
     if (!sheet) return;
     articleNameEl.value = sheet.articleName || '';
     articleDescEl.value = sheet.articleDesc || '';
+    articleTagsEl.value = (sheet.tags || []).join(', ');
     expenses = JSON.parse(JSON.stringify(sheet.expenses || []));
     expenseSeq = expenses.reduce((max, e) => Math.max(max, e.id || 0), 0);
     photoDataUrl = sheet.photoDataUrl || null;
@@ -1773,8 +2198,30 @@
     window.scrollTo({top:0, behavior:'smooth'});
   }
 
+  // Loads a saved sheet into the form as a NEW draft ("Copy as new") — nothing is saved until
+  // the user generates the sheet and taps "Save to My Cost Sheets".
+  function duplicateSavedSheet(id){
+    const sheet = savedSheets.find(s => s.id === id);
+    if (!sheet) return;
+    articleNameEl.value = (sheet.articleName || 'Untitled Article') + ' (Copy)';
+    articleDescEl.value = sheet.articleDesc || '';
+    articleTagsEl.value = (sheet.tags || []).join(', ');
+    expenses = JSON.parse(JSON.stringify(sheet.expenses || []));
+    expenseSeq = expenses.reduce((max, e) => Math.max(max, e.id || 0), 0);
+    photoDataUrl = sheet.photoDataUrl || null;
+    photoFrame.innerHTML = photoDataUrl ? `<img src="${photoDataUrl}" alt="Product photo">` : '<span class="plus">+</span>';
+    tierEls.forEach((t, i) => { t.input.value = (sheet.margins && sheet.margins[i]) || ''; });
+    renderExpenses();
+    recalcAll();
+    summarySection.style.display = 'none';
+    saveDraft();
+    articleCard.scrollIntoView({behavior:'smooth', block:'start'});
+    showToast('Copy tayyar hai — badlav karein, phir Generate Cost Sheet aur Save dabayein.');
+  }
+
   function deleteSavedSheet(id){
     if (!confirm('Delete this saved cost sheet? This cannot be undone.')) return;
+    selectedIds.delete(id);
     savedSheets = savedSheets.filter(s => s.id !== id);
     persistSavedSheets();
     renderSavedList();
@@ -1796,6 +2243,7 @@
         draft: {
           articleName: articleNameEl.value,
           articleDesc: articleDescEl.value,
+          articleTags: articleTagsEl.value,
           expenses: expenses,
           expenseSeq: expenseSeq,
           photoDataUrl: photoDataUrl,
@@ -1886,6 +2334,7 @@
       if (backup.draft && confirm(msg + '\n\nAlso load the in-progress form from this backup? (This will replace what you\'re currently editing.)')){
         articleNameEl.value = backup.draft.articleName || '';
         articleDescEl.value = backup.draft.articleDesc || '';
+        articleTagsEl.value = backup.draft.articleTags || '';
         expenses = Array.isArray(backup.draft.expenses) ? backup.draft.expenses : [];
         expenseSeq = backup.draft.expenseSeq || expenses.length;
         photoDataUrl = backup.draft.photoDataUrl || null;
@@ -2095,6 +2544,7 @@
   addExpenseBtn.addEventListener('click', addExpense);
   articleNameEl.addEventListener('input', saveDraft);
   articleDescEl.addEventListener('input', saveDraft);
+  articleTagsEl.addEventListener('input', saveDraft);
 
   // ---------- Margin tiers ----------
   function recalcAll(){
@@ -2297,22 +2747,172 @@
   shareBtn.addEventListener('click', shareAsPDF);
 
   // ---------- Reset ----------
-  clearBtn.addEventListener('click', function(){
-    if (!confirm('Clear all expenses, margins and the photo? This cannot be undone.')) return;
+  function resetForm(){
     expenses = [];
     expenseSeq = 0;
     photoDataUrl = null;
     articleNameEl.value = '';
     articleDescEl.value = '';
+    articleTagsEl.value = '';
     photoFrame.innerHTML = '<span class="plus">+</span>';
     photoInput.value = '';
     tierEls.forEach(t => { t.input.value = ''; });
     renderExpenses();
     recalcAll();
     summarySection.style.display = 'none';
+  }
+
+  clearBtn.addEventListener('click', function(){
+    if (!confirm('Clear all expenses, margins and the photo? This cannot be undone.')) return;
+    resetForm();
     try{ localStorage.removeItem(STORAGE_KEY); }catch(err){}
     saveStatusText.textContent = 'Changes save automatically on this device';
   });
+
+  // Starts a fresh sheet; saved sheets and the materials list are untouched.
+  newSheetBtn.addEventListener('click', function(){
+    const hasData = articleNameEl.value.trim() || articleDescEl.value.trim() || articleTagsEl.value.trim()
+      || expenses.length || photoDataUrl || tierEls.some(t => t.input.value);
+    if (hasData && !confirm('Maujooda form saaf karke nayi sheet shuru karni hai?\n\nPehle se saved sheets safe rahengi. Agar abhi wali sheet save nahi ki to wo chali jayegi.')) return;
+    resetForm();
+    saveDraft();
+    articleCard.scrollIntoView({behavior:'smooth', block:'start'});
+    setTimeout(() => articleNameEl.focus(), 450);
+  });
+
+  // ---------- Update selected sheets to the latest material rates ----------
+  function updateSelectedRates(){
+    const ids = Array.from(selectedIds);
+    if (!ids.length){ alert('Pehle sheets select karein.'); return; }
+    if (!confirm(ids.length + ' sheet(s) ko Materials & Categories ke maujooda rates par dobara calculate karna hai?\n\nSirf material wale expenses badlenge, baqi expenses jaise hain waise rahenge.')) return;
+
+    let changed = 0;
+    ids.forEach(id => {
+      const sheet = savedSheets.find(s => s.id === id);
+      if (!sheet) return;
+      const beforeTotal = parseFloat(sheet.total) || 0;
+      (sheet.expenses || []).forEach(exp => {
+        if (!exp.categoryId || !Array.isArray(exp.materials) || !exp.materials.length) return;
+        const cat = categories.find(c => String(c.id) === String(exp.categoryId));
+        if (!cat) return;
+        exp.materials.forEach(m => {
+          const master = (cat.materials || []).find(x => String(x.id) === String(m.materialId));
+          if (master){ m.name = master.name; m.ratePer100 = master.ratePer100; }
+        });
+        exp.amount = exp.materials.reduce((sum, m) => sum + ((parseFloat(m.qty)||0) / 100 * (parseFloat(m.ratePer100)||0)), 0);
+      });
+      sheet.total = (sheet.expenses || []).reduce((sum, e) => sum + (parseFloat(e.amount) || 0), 0);
+      if (Math.abs(sheet.total - beforeTotal) > 0.0001){
+        changed++;
+        syncSheetToCloud(sheet);
+      }
+    });
+    persistSavedSheets();
+    renderSavedList();
+    showToast(changed + ' sheet(s) ka total badla, ' + (ids.length - changed) + ' mein koi farak nahi.');
+  }
+  selRatesBtn.addEventListener('click', updateSelectedRates);
+
+  // ---------- Catalogue PDF (many articles, photo + chosen rates) ----------
+  function openCatalogueModal(){
+    if (!selectedIds.size){ alert('Pehle catalogue ke liye sheets select karein.'); return; }
+    document.getElementById('catalogueHint').textContent = selectedIds.size + ' article(s) catalogue mein jayenge.';
+    catalogueModal.style.display = 'flex';
+  }
+  selCatalogueBtn.addEventListener('click', openCatalogueModal);
+  document.getElementById('catCancel').addEventListener('click', () => { catalogueModal.style.display = 'none'; });
+
+  function catalogueCardHtml(sheet, tierFlags, showDesc){
+    const total = parseFloat(sheet.total) || 0;
+    const name = escapeHtml(sheet.articleName || 'Untitled Article');
+    let desc = (sheet.articleDesc || '').trim();
+    if (desc.length > 90) desc = desc.slice(0, 87) + '…';
+    const rates = tierEls.map((t, i) => {
+      if (!tierFlags[i]) return '';
+      const raw = sheet.margins && sheet.margins[i];
+      const has = raw !== undefined && raw !== null && String(raw).trim() !== '';
+      const price = has ? total * (1 + (parseFloat(raw) || 0) / 100) : null;
+      return `<div class="cat-rate"><span class="l">${escapeHtml(t.labelEn)}<span class="urdu">${escapeHtml(t.labelUr)}</span></span><span class="v">${price === null ? '—' : 'Rs. ' + fmt(price)}</span></div>`;
+    }).join('');
+    return `
+      <div class="cat-card">
+        <div class="cat-photo">${sheet.photoDataUrl ? `<img src="${sheet.photoDataUrl}" alt="">` : '◇'}</div>
+        <div class="cat-name">${name}</div>
+        ${showDesc && desc ? `<div class="cat-desc">${escapeHtml(desc)}</div>` : ''}
+        <div class="cat-rates">${rates}</div>
+      </div>`;
+  }
+
+  async function createCatalogue(){
+    const tierFlags = [
+      document.getElementById('catWholesale').checked,
+      document.getElementById('catStandard').checked,
+      document.getElementById('catRetail').checked
+    ];
+    if (!tierFlags.some(Boolean)){ alert('Kam az kam ek rate chunein.'); return; }
+    const showDesc = document.getElementById('catDesc').checked;
+    const sheets = savedSheets.filter(s => selectedIds.has(s.id));
+    if (!sheets.length) return;
+
+    const goBtn = document.getElementById('catGo');
+    const originalLabel = goBtn.textContent;
+    goBtn.disabled = true;
+    goBtn.textContent = 'Preparing…';
+
+    try{
+      if (document.fonts && document.fonts.ready) await document.fonts.ready;
+      const { jsPDF } = window.jspdf;
+      const pdf = new jsPDF({unit:'pt', format:'a4'});
+      const pw = pdf.internal.pageSize.getWidth();
+      const ph = pdf.internal.pageSize.getHeight();
+      const perPage = 6;
+      const pages = Math.ceil(sheets.length / perPage);
+      const dateLabel = new Date().toLocaleDateString('en-GB', {day:'2-digit', month:'short', year:'numeric'});
+
+      for (let p = 0; p < pages; p++){
+        const chunk = sheets.slice(p * perPage, (p + 1) * perPage);
+        catalogueStage.innerHTML = `
+          <div class="cat-page">
+            <div class="cat-head"><span class="t">Catalogue</span><span class="d">${dateLabel}</span></div>
+            <div class="cat-grid">${chunk.map(sh => catalogueCardHtml(sh, tierFlags, showDesc)).join('')}</div>
+            <div class="cat-foot">Page ${p + 1} of ${pages} · Prepared with Costing Studio</div>
+          </div>`;
+        const pageEl = catalogueStage.firstElementChild;
+        const imgs = Array.from(pageEl.querySelectorAll('img'));
+        await Promise.all(imgs.map(im => im.complete ? null : new Promise(r => { im.onload = im.onerror = r; })));
+        const canvas = await html2canvas(pageEl, {scale:1.6, backgroundColor:'#1a1610', useCORS:true});
+        if (p > 0) pdf.addPage();
+        pdf.addImage(canvas.toDataURL('image/jpeg', 0.9), 'JPEG', 0, 0, pw, ph);
+      }
+      catalogueStage.innerHTML = '';
+
+      const blob = pdf.output('blob');
+      const fileName = 'catalogue-' + new Date().toISOString().slice(0, 10) + '.pdf';
+      const file = new File([blob], fileName, {type:'application/pdf'});
+      catalogueModal.style.display = 'none';
+
+      if (navigator.canShare && navigator.canShare({files:[file]})){
+        await navigator.share({files:[file], title:'Catalogue'});
+      } else {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = fileName;
+        document.body.appendChild(a); a.click(); a.remove();
+        URL.revokeObjectURL(url);
+        alert('Direct share is browser mein supported nahi, isliye PDF download ho gayi hai.');
+      }
+    }catch(err){
+      if (!err || err.name !== 'AbortError'){
+        console.error(err);
+        alert('Catalogue PDF nahi ban saki. Dobara try karein.');
+      }
+    }finally{
+      catalogueStage.innerHTML = '';
+      goBtn.disabled = false;
+      goBtn.textContent = originalLabel;
+    }
+  }
+  document.getElementById('catGo').addEventListener('click', createCatalogue);
 
   // ---------- Init ----------
   loadCategories();
